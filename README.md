@@ -20,7 +20,7 @@ Pea's `Pea.Tool.Codemode` lets a model replace those round trips with one JavaSc
 
 ### Architecture
 
-- **`priv/runtime.js`** — Speaks Pea's [codemode runtime protocol v1](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/reference/codemode-runtime-protocol.md) on the main thread (owning stdin, stdout, and request timeouts) while executing the codemode prelude and model script inside a Web Worker that inherits empty Deno permissions and deletes globals outside ECMAScript and ECMA-402.
+- **`priv/runtime.js`** — Speaks Pea's [codemode runtime protocol v1](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/reference/codemode-runtime-protocol.md) on the main thread (owning stdin, stdout, and request timeouts) while executing the codemode prelude and model script inside a Web Worker that inherits empty Deno permissions and deletes globals outside ECMAScript and ECMA-402.
 - **`Pea.Codemode.Deno`** — Elixir module implementing `Pea.Codemode.Runtime` (`Pea.Codemode.Deno.command/1`), resolving the `deno` executable and passing V8's heap flag for `Pea.Codemode.Client` and `Pea.Tool.Codemode`.
 
 ### Scripts vs. the tools they invoke
@@ -57,15 +57,15 @@ Add `:pea` and `:pea_codemode_deno` to your `mix.exs` dependencies:
 ```elixir
 def deps do
   [
-    {:pea, github: "PASDSALT/pea", tag: "v0.1.0"},
-    {:pea_codemode_deno, github: "PASDSALT/pea_codemode_deno", tag: "v0.1.0"}
+    {:pea, "~> 0.1.1"},
+    {:pea_codemode_deno, "~> 0.1.1"}
   ]
 end
 ```
 
 ### Run the standalone offline example (no `llama-server` or API keys needed)
 
-From a checkout of this repository, run [examples/offline.exs](https://github.com/PASDSALT/pea_codemode_deno/blob/v0.1.0/examples/offline.exs). It executes a JavaScript script through `Pea.Tool.Codemode` that calls `Pea.Tool.Read` on itself, prints its line count, and returns a boolean—making no model calls:
+From a checkout of this repository, run [examples/offline.exs](https://github.com/PASDSALT/pea_codemode_deno/blob/v0.1.1/examples/offline.exs). It executes a JavaScript script through `Pea.Tool.Codemode` that calls `Pea.Tool.Read` on itself, prints its line count, and returns a boolean—making no model calls:
 
 ```sh
 mix deps.get --check-locked
@@ -101,7 +101,7 @@ To inspect the resolved `deno` executable and flags directly, call `Pea.Codemode
 # args: ["run", "--no-prompt", ..., "--v8-flags=--max-old-space-size=64", ".../priv/runtime.js"]
 ```
 
-See Pea's [How to batch tool calls with codemode](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/howtos/how-to-batch-tool-calls-with-codemode.md) guide for full session usage and structured tool outputs.
+See Pea's [How to batch tool calls with codemode](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/howtos/how-to-batch-tool-calls-with-codemode.md) guide for full session usage and structured tool outputs.
 
 ### Run the test suite and checks
 
@@ -125,9 +125,9 @@ deno check priv/runtime.js
 
 ## License and dependencies
 
-The [MIT License](https://github.com/PASDSALT/pea_codemode_deno/blob/v0.1.0/LICENSE) covers this repository's original Elixir and JavaScript code, tests, examples, and documentation.
+The [MIT License](https://github.com/PASDSALT/pea_codemode_deno/blob/v0.1.1/LICENSE) covers this repository's original Elixir and JavaScript code, tests, examples, and documentation.
 
 Mix fetches dependencies separately, each under its own license:
 
-- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, pinned at `v0.1.0`), along with Pea's Hex dependencies. (Deno is installed separately on the host.)
+- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.1.1`), along with Pea's Hex dependencies. (Deno is installed separately on the host.)
 - **Development and test:** [credo](https://hex.pm/packages/credo) (MIT), [dialyxir](https://hex.pm/packages/dialyxir) (Apache 2.0), and [ex_doc](https://hex.pm/packages/ex_doc) (Apache 2.0).

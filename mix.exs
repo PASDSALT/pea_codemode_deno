@@ -4,7 +4,14 @@ defmodule PeaCodemodeDeno.MixProject do
   def project do
     [
       app: :pea_codemode_deno,
-      version: "0.1.0",
+      version: "0.1.1",
+      description: "Run JavaScript tool calls for Pea in a Deno worker.",
+      source_url: "https://github.com/PASDSALT/pea_codemode_deno",
+      package: [
+        licenses: ["MIT"],
+        links: %{"GitHub" => "https://github.com/PASDSALT/pea_codemode_deno"},
+        files: ~w(lib mix.exs README.md LICENSE .formatter.exs examples priv/runtime.js)
+      ],
       elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
@@ -26,7 +33,7 @@ defmodule PeaCodemodeDeno.MixProject do
 
   defp deps do
     [
-      {:pea, github: "PASDSALT/pea", tag: "v0.1.0"},
+      {:pea, "~> 0.1.1"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       # :test too, so the `docs` step of `mix check` (preferred env: test) can run.
@@ -49,7 +56,7 @@ defmodule PeaCodemodeDeno.MixProject do
   end
 
   defp docs do
-    [main: "readme", extras: ["README.md"]]
+    [main: "readme", source_ref: "v0.1.1", extras: ["README.md"]]
   end
 
   defp dialyzer do
